@@ -3,80 +3,275 @@
 <head th:replace="~{fragments :: head('Bienvenida')}"></head>
 <body class="vc-landing">
 
-<header class="vc-landing-bar">
-    <a class="vc-brand" th:href="@{/}">
-        <svg th:replace="~{fragments :: huella}"></svg>
-        <span>VetCare<small>Santander</small></span>
-    </a>
-    <a class="btn btn-outline-light btn-sm px-3" th:href="@{/login}">Ingresar</a>
+<!-- Barra fija: al bajar toma fondo -->
+<header class="vc-landing-nav">
+    <div class="vc-landing-bar">
+        <a class="vc-brand" href="#inicio">
+            <svg th:replace="~{fragments :: huella}"></svg>
+            <span>VetCare<small>Santander</small></span>
+        </a>
+        <nav class="vc-landing-links" aria-label="Secciones">
+            <a href="#servicios">Servicios</a>
+            <a href="#equipo">Equipo</a>
+            <a href="#horario">Horario</a>
+        </nav>
+        <a class="btn btn-outline-light btn-sm px-3" th:href="@{/login}">Ingresar</a>
+    </div>
 </header>
 
-<main class="vc-landing-hero">
-    <!-- Rastro de huellas que camina hasta las fichas (solo en pantallas grandes) -->
-    <div class="vc-trail" aria-hidden="true">
-        <span class="vc-step" style="--x:1%;--y:97%;--d:0s"><svg th:replace="~{fragments :: huella}"></svg></span>
-        <span class="vc-step" style="--x:7%;--y:90.8%;--d:.4s"><svg th:replace="~{fragments :: huella}"></svg></span>
-        <span class="vc-step" style="--x:13%;--y:92.6%;--d:.8s"><svg th:replace="~{fragments :: huella}"></svg></span>
-        <span class="vc-step" style="--x:19%;--y:86.4%;--d:1.2s"><svg th:replace="~{fragments :: huella}"></svg></span>
-        <span class="vc-step" style="--x:25%;--y:88.2%;--d:1.6s"><svg th:replace="~{fragments :: huella}"></svg></span>
-        <span class="vc-step" style="--x:31%;--y:82%;--d:2s"><svg th:replace="~{fragments :: huella}"></svg></span>
-        <span class="vc-step" style="--x:37%;--y:83.8%;--d:2.4s"><svg th:replace="~{fragments :: huella}"></svg></span>
-        <span class="vc-step" style="--x:43%;--y:77.6%;--d:2.8s"><svg th:replace="~{fragments :: huella}"></svg></span>
-        <span class="vc-step" style="--x:49%;--y:79.4%;--d:3.2s"><svg th:replace="~{fragments :: huella}"></svg></span>
-    </div>
+<main id="inicio">
+    <!-- Primera pantalla -->
+    <section class="vc-landing-first">
+        <div class="vc-landing-hero">
+            <!-- Rastro de huellas que camina hasta las fichas (solo en pantallas grandes) -->
+            <div class="vc-trail" aria-hidden="true">
+                <span class="vc-step" style="--x:1%;--y:97%;--d:0s"><svg th:replace="~{fragments :: huella}"></svg></span>
+                <span class="vc-step" style="--x:7%;--y:90.8%;--d:.4s"><svg th:replace="~{fragments :: huella}"></svg></span>
+                <span class="vc-step" style="--x:13%;--y:92.6%;--d:.8s"><svg th:replace="~{fragments :: huella}"></svg></span>
+                <span class="vc-step" style="--x:19%;--y:86.4%;--d:1.2s"><svg th:replace="~{fragments :: huella}"></svg></span>
+                <span class="vc-step" style="--x:25%;--y:88.2%;--d:1.6s"><svg th:replace="~{fragments :: huella}"></svg></span>
+                <span class="vc-step" style="--x:31%;--y:82%;--d:2s"><svg th:replace="~{fragments :: huella}"></svg></span>
+                <span class="vc-step" style="--x:37%;--y:83.8%;--d:2.4s"><svg th:replace="~{fragments :: huella}"></svg></span>
+                <span class="vc-step" style="--x:43%;--y:77.6%;--d:2.8s"><svg th:replace="~{fragments :: huella}"></svg></span>
+                <span class="vc-step" style="--x:49%;--y:79.4%;--d:3.2s"><svg th:replace="~{fragments :: huella}"></svg></span>
+            </div>
 
-    <div class="vc-landing-copy">
-        <h1>Cada huella,<em>con su historia.</em></h1>
-        <a class="btn btn-gold btn-lg px-4" th:href="@{/login}">Ingresar<i class="bi bi-arrow-right ms-2"></i></a>
-    </div>
+            <div class="vc-landing-copy">
+                <h1>Cada huella,<em>con su historia.</em></h1>
+                <a class="btn btn-gold btn-lg px-4" th:href="@{/login}">Ingresar<i class="bi bi-arrow-right ms-2"></i></a>
+            </div>
 
-    <!-- Fichas de ejemplo: muestran lo que guarda el sistema -->
-    <div class="vc-stage" aria-hidden="true">
-        <div class="vc-ficha is-back">
-            <div class="vc-ficha-head">
-                <div class="vc-ficha-avatar gold"><svg th:replace="~{fragments :: huella}"></svg></div>
-                <div>
-                    <div class="vc-ficha-name">Max</div>
-                    <div class="vc-ficha-meta">Labrador · Macho · 5 años</div>
+            <!-- Fichas de ejemplo: muestran lo que guarda el sistema -->
+            <div class="vc-stage" aria-hidden="true">
+                <div class="vc-ficha is-back">
+                    <div class="vc-ficha-head">
+                        <div class="vc-ficha-avatar gold"><svg th:replace="~{fragments :: huella}"></svg></div>
+                        <div>
+                            <div class="vc-ficha-name">Max</div>
+                            <div class="vc-ficha-meta">Labrador · Macho · 5 años</div>
+                        </div>
+                    </div>
+                    <ul class="vc-ficha-list">
+                        <li><i class="bi bi-calendar3"></i><span>Cita</span><strong>Lun 8:30</strong></li>
+                        <li><i class="bi bi-heart-pulse"></i><span>Peso</span><strong>31 kg</strong></li>
+                    </ul>
+                </div>
+
+                <div class="vc-ficha is-front">
+                    <div class="vc-ficha-head">
+                        <div class="vc-ficha-avatar"><svg th:replace="~{fragments :: huella}"></svg></div>
+                        <div>
+                            <div class="vc-ficha-name">Luna</div>
+                            <div class="vc-ficha-meta">Criolla · Hembra · 3 años</div>
+                        </div>
+                    </div>
+                    <ul class="vc-ficha-list">
+                        <li><i class="bi bi-calendar3"></i><span>Cita</span><strong>Vie 10:00</strong></li>
+                        <li><i class="bi bi-eyedropper"></i><span>Refuerzo</span><strong class="vc-chip gold">2 dic</strong></li>
+                        <li><i class="bi bi-heart-pulse"></i><span>Peso</span><strong>12,4 kg</strong></li>
+                    </ul>
+                </div>
+
+                <div class="vc-toast">
+                    <div class="vc-toast-icon"><i class="bi bi-bell-fill"></i></div>
+                    <div>
+                        <strong>Refuerzo mañana</strong>
+                        <span>Max · Antirrábica</span>
+                    </div>
                 </div>
             </div>
-            <ul class="vc-ficha-list">
-                <li><i class="bi bi-calendar3"></i><span>Cita</span><strong>Lun 8:30</strong></li>
-                <li><i class="bi bi-heart-pulse"></i><span>Peso</span><strong>31 kg</strong></li>
-            </ul>
         </div>
 
-        <div class="vc-ficha is-front">
-            <div class="vc-ficha-head">
-                <div class="vc-ficha-avatar"><svg th:replace="~{fragments :: huella}"></svg></div>
-                <div>
-                    <div class="vc-ficha-name">Luna</div>
-                    <div class="vc-ficha-meta">Criolla · Hembra · 3 años</div>
+        <div class="vc-landing-modules">
+            <span><i class="bi bi-calendar3"></i>Citas</span>
+            <span><i class="bi bi-clipboard2-pulse"></i>Consultas</span>
+            <span><i class="bi bi-eyedropper"></i>Vacunas</span>
+            <span><i class="bi bi-box-seam"></i>Inventario</span>
+        </div>
+        <a class="vc-scroll-cue" href="#servicios" aria-label="Ver más"><i class="bi bi-chevron-down"></i></a>
+    </section>
+
+    <!-- Servicios -->
+    <section class="vc-sec vc-sec-light" id="servicios">
+        <div class="vc-sec-inner">
+            <span class="vc-kicker">Servicios</span>
+            <h2 class="vc-sec-title">Todo lo que tu mascota necesita</h2>
+            <div class="vc-services">
+                <article class="vc-service vc-reveal" style="--i:0">
+                    <span class="vc-service-icon"><i class="bi bi-heart-pulse"></i></span>
+                    <h3>Consulta general</h3>
+                    <p>Diagnóstico y tratamiento</p>
+                </article>
+                <article class="vc-service vc-reveal" style="--i:1">
+                    <span class="vc-service-icon"><i class="bi bi-eyedropper"></i></span>
+                    <h3>Vacunación</h3>
+                    <p>Te avisamos el refuerzo</p>
+                </article>
+                <article class="vc-service vc-reveal" style="--i:2">
+                    <span class="vc-service-icon"><i class="bi bi-shield-check"></i></span>
+                    <h3>Desparasitación</h3>
+                    <p>Interna y externa</p>
+                </article>
+                <article class="vc-service vc-reveal" style="--i:3">
+                    <span class="vc-service-icon"><i class="bi bi-clipboard2-pulse"></i></span>
+                    <h3>Nutrición y peso</h3>
+                    <p>Control en cada visita</p>
+                </article>
+                <article class="vc-service vc-reveal" style="--i:4">
+                    <span class="vc-service-icon"><i class="bi bi-capsule"></i></span>
+                    <h3>Farmacia</h3>
+                    <p>Medicamentos y alimentos</p>
+                </article>
+                <article class="vc-service vc-reveal" style="--i:5">
+                    <span class="vc-service-icon"><i class="bi bi-alarm"></i></span>
+                    <h3>Urgencias</h3>
+                    <p>También domingos</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cifras reales de la base de datos -->
+    <section class="vc-sec vc-sec-stats" aria-label="VetCare en cifras">
+        <div class="vc-sec-inner vc-stats">
+            <div class="vc-stat"><strong data-contar th:text="${totalMascotas}">0</strong><span>Mascotas atendidas</span></div>
+            <div class="vc-stat"><strong data-contar th:text="${totalConsultas}">0</strong><span>Consultas</span></div>
+            <div class="vc-stat"><strong data-contar th:text="${totalVacunas}">0</strong><span>Vacunas aplicadas</span></div>
+            <div class="vc-stat"><strong data-contar th:text="${#lists.size(veterinarios)}">0</strong><span>Veterinarios</span></div>
+        </div>
+    </section>
+
+    <!-- Equipo: los veterinarios activos del sistema -->
+    <section class="vc-sec vc-sec-light" id="equipo" th:unless="${#lists.isEmpty(veterinarios)}">
+        <div class="vc-sec-inner">
+            <span class="vc-kicker">Equipo</span>
+            <h2 class="vc-sec-title">Quienes cuidan a tu mascota</h2>
+            <div class="vc-team">
+                <article class="vc-vet vc-reveal" th:each="v, i : ${veterinarios}" th:style="|--i:${i.index}|"
+                         th:with="nombre=${#strings.replace(#strings.replace(v.nombre, 'Dra. ', ''), 'Dr. ', '')}">
+                    <div class="vc-vet-avatar" th:text="${#strings.substring(nombre, 0, 1)}">V</div>
+                    <div>
+                        <h3 th:text="${v.nombre}">Veterinario</h3>
+                        <span th:text="${#strings.startsWith(v.nombre, 'Dra.')} ? 'Médica veterinaria' : 'Médico veterinario'">Médico veterinario</span>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cómo funciona -->
+    <section class="vc-sec vc-sec-white" id="como-funciona">
+        <div class="vc-sec-inner">
+            <span class="vc-kicker">Cómo funciona</span>
+            <h2 class="vc-sec-title">Tres pasos</h2>
+            <ol class="vc-steps">
+                <li class="vc-reveal" style="--i:0">
+                    <span class="vc-step-num">1</span>
+                    <span class="vc-step-icon"><i class="bi bi-calendar-plus"></i></span>
+                    <h3>Agenda tu cita</h3>
+                    <p>Por teléfono o WhatsApp</p>
+                </li>
+                <li class="vc-reveal" style="--i:1">
+                    <span class="vc-step-num">2</span>
+                    <span class="vc-step-icon"><i class="bi bi-clipboard2-pulse"></i></span>
+                    <h3>Te atendemos</h3>
+                    <p>Su historial queda al día</p>
+                </li>
+                <li class="vc-reveal" style="--i:2">
+                    <span class="vc-step-num">3</span>
+                    <span class="vc-step-icon"><i class="bi bi-qr-code"></i></span>
+                    <h3>Carnet con QR</h3>
+                    <p>Sus vacunas, siempre a mano</p>
+                    <div class="vc-mini-carnet" aria-hidden="true">
+                        <div class="vc-ficha-avatar"><svg th:replace="~{fragments :: huella}"></svg></div>
+                        <div>
+                            <div class="fw-bold">Luna</div>
+                            <div class="vc-sub">3 vacunas al día</div>
+                        </div>
+                        <i class="bi bi-qr-code"></i>
+                    </div>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- Horario y contacto (datos ficticios del proyecto académico) -->
+    <section class="vc-sec" id="horario">
+        <div class="vc-sec-inner vc-contact">
+            <div class="vc-reveal">
+                <span class="vc-kicker">Horario</span>
+                <h2 class="vc-sec-title">Te esperamos</h2>
+                <dl class="vc-hours">
+                    <div><dt>Lunes a viernes</dt><dd>7:00 – 19:00</dd></div>
+                    <div><dt>Sábados</dt><dd>8:00 – 14:00</dd></div>
+                    <div><dt>Domingos y festivos</dt><dd>Urgencias 9:00 – 13:00</dd></div>
+                </dl>
+            </div>
+            <div class="vc-contact-card vc-reveal" style="--i:1">
+                <div class="vc-contact-row">
+                    <i class="bi bi-geo-alt"></i>
+                    <div><small>Dirección</small><strong>Cra. 33 # 45-20, Cabecera del Llano</strong><div class="vc-sub">Bucaramanga, Santander</div></div>
                 </div>
+                <div class="vc-contact-row">
+                    <i class="bi bi-telephone"></i>
+                    <div><small>Teléfono</small><strong>(607) 634 5820</strong></div>
+                </div>
+                <div class="vc-contact-row">
+                    <i class="bi bi-whatsapp"></i>
+                    <div><small>WhatsApp</small><strong>310 456 7820</strong></div>
+                </div>
+                <div class="vc-contact-row">
+                    <i class="bi bi-envelope"></i>
+                    <div><small>Correo</small><strong>contacto@vetcaresantander.com</strong></div>
+                </div>
+                <a class="btn btn-primary w-100 mt-2" href="https://www.openstreetmap.org/#map=16/7.1158/-73.1099" target="_blank" rel="noopener">
+                    <i class="bi bi-map me-1"></i>Ver en el mapa</a>
             </div>
-            <ul class="vc-ficha-list">
-                <li><i class="bi bi-calendar3"></i><span>Cita</span><strong>Vie 10:00</strong></li>
-                <li><i class="bi bi-eyedropper"></i><span>Refuerzo</span><strong class="vc-chip gold">2 dic</strong></li>
-                <li><i class="bi bi-heart-pulse"></i><span>Peso</span><strong>12,4 kg</strong></li>
-            </ul>
         </div>
-
-        <div class="vc-toast">
-            <div class="vc-toast-icon"><i class="bi bi-bell-fill"></i></div>
-            <div>
-                <strong>Refuerzo mañana</strong>
-                <span>Max · Antirrábica</span>
-            </div>
-        </div>
-    </div>
+    </section>
 </main>
 
-<footer class="vc-landing-modules">
-    <span><i class="bi bi-calendar3"></i>Citas</span>
-    <span><i class="bi bi-clipboard2-pulse"></i>Consultas</span>
-    <span><i class="bi bi-eyedropper"></i>Vacunas</span>
-    <span><i class="bi bi-box-seam"></i>Inventario</span>
+<footer class="vc-landing-footer">
+    <div class="vc-sec-inner">
+        <a class="vc-brand p-0" href="#inicio"><svg th:replace="~{fragments :: huella}"></svg><span>VetCare<small>Santander</small></span></a>
+        <span>Proyecto académico · UTS · 2026</span>
+        <a th:href="@{/login}">Ingresar <i class="bi bi-arrow-right"></i></a>
+    </div>
 </footer>
 
+<script>
+    // Barra con fondo al bajar
+    const barra = document.querySelector('.vc-landing-nav');
+    const marcarBarra = () => barra.classList.toggle('is-scrolled', window.scrollY > 10);
+    window.addEventListener('scroll', marcarBarra, { passive: true });
+    marcarBarra();
+
+    // Aparición de secciones y conteo de cifras (se omite si el navegador pide reducir el movimiento)
+    const reducir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reducir && 'IntersectionObserver' in window) {
+        document.documentElement.classList.add('vc-anima');
+        const observador = new IntersectionObserver((entradas) => {
+            entradas.forEach((entrada) => {
+                if (!entrada.isIntersecting) return;
+                entrada.target.classList.add('is-visible');
+                if (entrada.target.hasAttribute('data-contar')) contar(entrada.target);
+                observador.unobserve(entrada.target);
+            });
+        }, { threshold: 0.2 });
+        document.querySelectorAll('.vc-reveal, [data-contar]').forEach((el) => observador.observe(el));
+    }
+
+    function contar(elemento) {
+        const final = parseInt(elemento.textContent, 10) || 0;
+        const inicio = performance.now();
+        const duracion = 1200;
+        function paso(ahora) {
+            const avance = Math.min(1, (ahora - inicio) / duracion);
+            elemento.textContent = Math.round(final * (1 - Math.pow(1 - avance, 3)));
+            if (avance < 1) requestAnimationFrame(paso);
+        }
+        requestAnimationFrame(paso);
+    }
+</script>
 </body>
 </html>

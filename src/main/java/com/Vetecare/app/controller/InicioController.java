@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import com.Vetecare.app.model.EstadoCita;
+import com.Vetecare.app.model.Rol;
 import com.Vetecare.app.model.Vacuna;
 import com.Vetecare.app.repository.CitaRepository;
 import com.Vetecare.app.repository.ConsultaRepository;
@@ -51,6 +52,11 @@ public class InicioController {
     @GetMapping("/")
     public String inicio(Authentication autenticacion, Model model) {
         if (autenticacion == null || autenticacion instanceof AnonymousAuthenticationToken) {
+            // Cifras reales y equipo para la landing pública
+            model.addAttribute("totalMascotas", mascotaRepository.count());
+            model.addAttribute("totalConsultas", consultaRepository.count());
+            model.addAttribute("totalVacunas", vacunaRepository.count());
+            model.addAttribute("veterinarios", usuarioRepository.findByRolAndActivoTrueOrderByNombreAsc(Rol.VETERINARIO));
             return "landing";
         }
         var desde = LocalDate.now().atStartOfDay();
