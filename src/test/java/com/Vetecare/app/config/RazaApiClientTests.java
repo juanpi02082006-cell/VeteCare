@@ -48,6 +48,16 @@ class RazaApiClientTests {
         assertThat(System.currentTimeMillis() - inicio).isLessThan(11_000);
     }
 
+    // Tras una falla, la API queda en pausa: la siguiente consulta responde al instante sin llamarla
+    @Test
+    void despuesDeUnaFallaNoSeVuelveALlamarALaApi() {
+        RazaApiClient cliente = new RazaApiClient("http://localhost:9/v1", "http://localhost:9/v1", "clave", "clave");
+        assertThat(cliente.buscar(Especie.PERRO, "Beagle").disponible()).isFalse();
+        long inicio = System.currentTimeMillis();
+        assertThat(cliente.buscar(Especie.PERRO, "Boxer").disponible()).isFalse();
+        assertThat(System.currentTimeMillis() - inicio).isLessThan(300);
+    }
+
     // Sin clave no se llama a la API: responde al instante como no disponible
     @Test
     void sinClaveNoSeConsultaLaApi() {

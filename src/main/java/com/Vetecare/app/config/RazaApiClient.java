@@ -3,9 +3,20 @@ package com.Vetecare.app.config;
 import java.net.http.HttpClient;
 import java.text.Normalizer;
 import java.time.Duration;
+import java.time.Instant;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ArrayBlockingQueue;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Future;
+import java.util.concurrent.RejectedExecutionException;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
+
+import jakarta.annotation.PreDestroy;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -72,6 +83,19 @@ public class RazaApiClient {
     private final boolean conClaveGatos;
     private final Map<String, ConsultaRaza> cache = new ConcurrentHashMap<>();
 
+    /** Espera máxima de la petición del usuario, pase lo que pase con la red. */
+    private static final Duration ESPERA_TOTAL = Duration.ofSeconds(6);
+    /** Tiempo sin consultar la API después de una falla. */
+    private static final Duration PAUSA_TRAS_FALLA = Duration.ofMinutes(5);
+    /** Como mucho 2 consultas a la vez y 2 en espera; el resto responde "no disponible" al instante. */
+    private final ExecutorService ejecutor = new ThreadPoolExecutor(2, 2, 60, TimeUnit.SECONDS,
+            new ArrayBlockingQueue<>(2), r -> {
+                Thread hilo = new Thread(r, "api-razas");
+                hilo.setDaemon(true);
+                return hilo;
+            });
+    private volatile Instant pausadaHasta = Instant.EPOCH;
+
     public RazaApiClient(@Value("${vetcare.razas.dog-url:https://api.thedogapi.com/v1}") String urlPerros,
             @Value("${vetcare.razas.cat-url:https://api.thecatapi.com/v1}") String urlGatos,
             @Value("${DOG_API_KEY:}") String clavePerros,
@@ -119,26 +143,57 @@ public class RazaApiClient {
         if (guardada != null) {
             return guardada;
         }
-
-        RestClient cliente = especie == Especie.PERRO ? perros : gatos;
-        String termino = traducir(raza);
-        try {
-            List<Map<String, Object>> resultados = cliente.get()
-                    .uri(u -> u.path("/breeds/search").queryParam("q", termino).build())
-                    .retrieve()
-                    .body(new ParameterizedTypeReference<List<Map<String, Object>>>() {
-                    });
-            Map<String, Object> elegido = elegir(resultados, termino);
-            InfoRaza info = elegido == null ? null
-                    : aInfoRaza(elegido, imagen(cliente, elegido.get("reference_image_id")),
-                            especie == Especie.PERRO ? "TheDogAPI" : "TheCatAPI");
-            ConsultaRaza consulta = new ConsultaRaza(raza, info, true);
-            cache.put(clave, consulta);
-            return consulta;
-        } catch (RuntimeException e) {
-            log.warn("API de razas no disponible para '{}': {}", termino, e.getMessage());
+        // Tras una falla la API se deja de consultar un rato: así no se acumulan peticiones colgadas
+        if (Instant.now().isBefore(pausadaHasta)) {
             return new ConsultaRaza(raza, null, false);
         }
+
+        // La llamada corre en su propio hilo: la petición del usuario espera como máximo ESPERA_TOTAL
+        Future<ConsultaRaza> tarea;
+        try {
+            tarea = ejecutor.submit(() -> consultar(especie, raza, clave));
+        } catch (RejectedExecutionException e) {
+            return new ConsultaRaza(raza, null, false); // ya hay consultas en curso: no se encolan más
+        }
+        try {
+            return tarea.get(ESPERA_TOTAL.toMillis(), TimeUnit.MILLISECONDS);
+        } catch (TimeoutException e) {
+            tarea.cancel(true);
+            pausar("tardó más de " + ESPERA_TOTAL.toSeconds() + " s");
+        } catch (ExecutionException e) {
+            pausar(String.valueOf(e.getCause().getMessage()));
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+        return new ConsultaRaza(raza, null, false);
+    }
+
+    /** Llamada real a la API. Las respuestas correctas quedan en caché; los errores los maneja buscar(). */
+    private ConsultaRaza consultar(Especie especie, String raza, String clave) {
+        RestClient cliente = especie == Especie.PERRO ? perros : gatos;
+        String termino = traducir(raza);
+        List<Map<String, Object>> resultados = cliente.get()
+                .uri(u -> u.path("/breeds/search").queryParam("q", termino).build())
+                .retrieve()
+                .body(new ParameterizedTypeReference<List<Map<String, Object>>>() {
+                });
+        Map<String, Object> elegido = elegir(resultados, termino);
+        InfoRaza info = elegido == null ? null
+                : aInfoRaza(elegido, imagen(cliente, elegido.get("reference_image_id")),
+                        especie == Especie.PERRO ? "TheDogAPI" : "TheCatAPI");
+        ConsultaRaza consulta = new ConsultaRaza(raza, info, true);
+        cache.put(clave, consulta);
+        return consulta;
+    }
+
+    private void pausar(String motivo) {
+        pausadaHasta = Instant.now().plus(PAUSA_TRAS_FALLA);
+        log.warn("API de razas no disponible ({}): se pausa {} min", motivo, PAUSA_TRAS_FALLA.toMinutes());
+    }
+
+    @PreDestroy
+    void cerrar() {
+        ejecutor.shutdownNow();
     }
 
     /** Prefiere el resultado con el nombre exacto; si no hay, el primero. */
