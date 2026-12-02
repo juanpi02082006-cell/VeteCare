@@ -62,6 +62,21 @@ public class Mascota {
     @JoinColumn(name = "propietario_id", nullable = false)
     private Propietario propietario;
 
+    /**
+     * Código aleatorio para la ficha pública del QR (HU-11). Se genera al descargar el primer carnet
+     * y evita exponer el id interno de la mascota.
+     */
+    @Column(unique = true, length = 36)
+    private String codigoPublico;
+
+    public String getCodigoPublico() {
+        return codigoPublico;
+    }
+
+    public void setCodigoPublico(String codigoPublico) {
+        this.codigoPublico = codigoPublico;
+    }
+
     /** Edad legible a partir de la fecha de nacimiento, por ejemplo "3 años" u "8 meses". */
     public String getEdad() {
         if (fechaNacimiento == null) {

@@ -77,6 +77,16 @@ public class InicioController {
         if (tieneRol(autenticacion, "AUXILIAR")) {
             model.addAttribute("totalProductos", productoRepository.count());
         }
+        if (tieneRol(autenticacion, "PROPIETARIO")) {
+            usuarioRepository.findByCorreo(autenticacion.getName())
+                    .map(u -> u.getPropietario())
+                    .ifPresent(p -> {
+                        model.addAttribute("misMascotas", mascotaRepository.findByPropietarioIdOrderByNombreAsc(p.getId()).size());
+                        model.addAttribute("misProximasCitas", citaRepository.dePropietario(p.getId()).stream()
+                                .filter(c -> c.getEstado() == EstadoCita.PROGRAMADA && c.getFechaHora().isAfter(desde))
+                                .count());
+                    });
+        }
         return "inicio";
     }
 

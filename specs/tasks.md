@@ -101,3 +101,62 @@ Evidencias en `src/test/java/com/Vetecare/app/Sprint2Tests.java`.
 - Usar un producto en una consulta crea su salida de inventario automáticamente (`Consulta #id`).
 - Una vacuna ya no cuenta como pendiente cuando hay una aplicación más reciente de la misma vacuna para la misma mascota ("Reforzada").
 - El peso registrado en la consulta actualiza el peso de la mascota.
+
+---
+
+# Tareas — Sprint 3: componente SSD, API externa, reportes y publicación
+
+**Sprint Goal:** indicadores y gráficas para decidir, información de razas desde una API externa, reportes en Excel y PDF,
+carnet de vacunación con QR y la versión 1.0.0 publicada en la nube.
+
+**Puntos:** 11
+
+## Tareas
+
+| # | Tarea | Requisitos | Criterios | Hace | Valida | Estado |
+|---|---|---|---|---|---|---|
+| T-31 | Tablero SSD: indicadores, citas por mes y por veterinario (Chart.js), listas para actuar | REQ-VET-029 | AC-024 | Juan David | Juan Manuel | Hecho |
+| T-32 | Historial de citas de los últimos meses en los datos de demostración | REQ-VET-029 | — | Juan David | Juan Manuel | Hecho |
+| T-33 | `util/Documentos`: tabla → Excel (POI), tabla → PDF (OpenPDF), QR (ZXing) | REQ-VET-030, 033 | — | Juan David | Juan Manuel | Hecho |
+| T-34 | Reportes de inventario, citas por periodo y alertas en Excel y PDF | REQ-VET-030 | AC-025 | Juan David | Juan Manuel | Hecho |
+| T-35 | Mis mascotas y Mis citas del propietario, con control de acceso | REQ-VET-031, 032 | AC-026, AC-027 | Juan Manuel | Juan David | Hecho |
+| T-36 | Carnet PDF con QR y ficha pública limitada (código aleatorio por mascota) | REQ-VET-033 | — | Juan Manuel | Juan David | Hecho |
+| T-37 | Cliente de TheDogAPI y TheCatAPI con 5 s de espera máxima, traducción de razas y caché | REQ-VET-034, 035 | AC-028 | Juan David | Juan Manuel | Hecho |
+| T-38 | Raza en el historial de la mascota y buscador de razas | REQ-VET-034 | AC-028 | Juan Manuel | Juan David | Hecho |
+| T-39 | Menú, inicio y rutas del Sprint 3 en `SecurityConfig` | REQ-VET-004, 005 | — | Juan Manuel | Juan David | Hecho |
+| T-40 | `Dockerfile`, versión 1.0.0 y despliegue en Clever Cloud (ADR-004) | RNF-05 | — | Juan David | Juan Manuel | Hecho |
+| T-41 | Pruebas automáticas de los criterios | — | AC-024 a AC-028 | Juan Manuel | Juan David | Hecho |
+| T-42 | Demo final, retrospectiva y entrega | — | — | Equipo | PO | Pendiente |
+
+## Matriz de trazabilidad (Sprint 3)
+
+Evidencias en `src/test/java/com/Vetecare/app/Sprint3Tests.java` y `config/RazaApiClientTests.java`.
+
+| Requisito | Criterio | Tarea | Evidencia |
+|---|---|---|---|
+| REQ-VET-029 | AC-024 | T-31 | `elTableroMuestraCuantosProductosEstanEnStockCritico` |
+| REQ-VET-030 | AC-025 | T-33, T-34 | `elInventarioEnExcelTieneUnaFilaPorProducto`, `losReportesEnPdfSeGeneran` |
+| REQ-VET-031 | AC-026 | T-35 | `elPropietarioVeSoloSusMascotas` |
+| REQ-VET-032 | AC-027 | T-35 | `elPropietarioNoPuedeDescargarElCarnetDeUnaMascotaAjena` |
+| REQ-VET-033 | — | T-36 | `elCarnetTraeQrHaciaUnaFichaPublicaSinDatosDelPropietario`, `unaFichaPublicaInexistenteDevuelve404` |
+| REQ-VET-034 | — | T-37 | `laRespuestaDeLaApiSeConvierteEnLosDatosDeLaFicha`, `lasRazasEnEspanolSeTraducenAlNombreDeLaApi` |
+| REQ-VET-035 | AC-028 | T-37, T-38 | `siLaApiNoRespondeLaConsultaQuedaComoNoDisponible`, `siLaApiDeRazasNoRespondeElHistorialCargaIgual` |
+| REQ-VET-004 | — | T-39 | `laRecepcionistaNoEntraAlTableroNiALosReportes` |
+
+## Decisiones tomadas durante el sprint
+
+- Producción en Clever Cloud y no en Render (ADR-004). El `Dockerfile` queda en el repositorio por si se necesita.
+- El formato de Excel, PDF y QR va en `util/Documentos`, sin lógica de negocio (ADR-005).
+- El QR del carnet lleva a `/ficha/{código}`. El código es aleatorio y la ficha solo muestra la mascota y sus vacunas,
+  nunca los datos del propietario ni la historia clínica.
+- La API de razas responde en inglés. Las razas escritas en español se traducen con una lista (por ejemplo, "Pastor Alemán").
+  Las respuestas correctas se guardan en memoria; las fallas no, para reintentar en la siguiente visita.
+- Paleta de las gráficas validada para daltonismo: azul (atendidas), dorado (programadas) y rosa (canceladas).
+  Cada gráfica tiene su tabla de datos ("Ver tabla").
+
+---
+
+# Estado final
+
+Las 12 historias de usuario están implementadas y los 28 criterios de aceptación tienen prueba automática o manual.
+`mvnw test` ejecuta 48 pruebas.

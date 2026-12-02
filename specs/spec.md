@@ -184,7 +184,7 @@ Sintaxis EARS: *El sistema deberá…* (ubicuo) · *Cuando…* (evento) · *Mien
 - **RNF-02** Usabilidad: interfaz responsive con Bootstrap 5, mensajes en español junto al campo.
 - **RNF-03** Rendimiento: listados habituales en menos de 3 s.
 - **RNF-04** Configuración: secretos en variables de entorno.
-- **RNF-05** Disponibilidad: aplicación en Render y MySQL en la nube.
+- **RNF-05** Disponibilidad: aplicación y MySQL en la nube (Clever Cloud, ver ADR-004; `Dockerfile` disponible para Render u otra plataforma).
 
 ## 6. Dudas aclaradas (supuestos para confirmar con el PO)
 

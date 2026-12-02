@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head(${mascota.nombre})}"></head>
+<!-- Ficha pública del QR: solo la mascota y sus vacunas, sin datos del propietario ni historia clínica -->
+<body class="vc-login">
+<main class="vc-login-card vc-ficha-publica">
+    <div class="vc-login-logo"><svg th:replace="~{fragments :: huella}"></svg></div>
+    <h1 class="mb-1" th:text="${mascota.nombre}">Mascota</h1>
+    <p class="vc-sub text-center mb-4" th:text="|${mascota.especie.etiqueta} · ${mascota.raza ?: 'Sin raza'} · ${mascota.sexo.etiqueta}|">Ficha</p>
+
+    <div class="vc-label">Vacunas</div>
+    <div class="vc-ficha-vacuna" th:each="v : ${vacunas}">
+        <div class="d-flex justify-content-between align-items-center gap-2">
+            <span class="fw-semibold" th:text="${v.nombre}">Vacuna</span>
+            <span th:replace="~{vacunas/lista :: estado(${v}, ${reforzadas})}"></span>
+        </div>
+        <div class="vc-sub" th:text="|Aplicada ${#temporals.format(v.fechaAplicacion, 'dd/MM/yyyy')} · refuerzo ${#temporals.format(v.fechaRefuerzo, 'dd/MM/yyyy')}|">Fechas</div>
+    </div>
+    <p class="vc-sub" th:if="${#lists.isEmpty(vacunas)}">Sin vacunas registradas.</p>
+
+    <p class="vc-sub text-center mt-4 mb-0">VetCare Santander</p>
+</main>
+</body>
+</html>

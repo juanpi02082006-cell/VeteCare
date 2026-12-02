@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Tablero SSD')}"></head>
+<body>
+<div class="vc-app">
+    <aside th:replace="~{fragments :: menu('tablero')}"></aside>
+    <main class="vc-main">
+        <header th:replace="~{fragments :: topbar}"></header>
+        <div class="vc-content">
+            <div class="vc-page-head">
+                <div>
+                    <h1>Tablero</h1>
+                    <span class="vc-sub" th:text="${mesActual}">Mes</span>
+                </div>
+                <a class="btn btn-light" th:href="@{/reportes}"><i class="bi bi-file-earmark-arrow-down me-1"></i>Reportes</a>
+            </div>
+
+            <!-- Indicadores -->
+            <div class="vc-tiles mb-3">
+                <div class="vc-tile vc-kpi">
+                    <span class="vc-tile-icon"><i class="bi bi-calendar-check"></i></span>
+                    <div><div class="vc-tile-num" th:text="${citasMes}">0</div><div class="vc-tile-label">Citas este mes</div></div>
+                </div>
+                <div class="vc-tile vc-kpi">
+                    <span class="vc-tile-icon warn"><i class="bi bi-exclamation-triangle"></i></span>
+                    <div><div class="vc-tile-num" th:text="${totalCriticos}">0</div><div class="vc-tile-label">Productos en stock crítico</div></div>
+                </div>
+                <div class="vc-tile vc-kpi">
+                    <span class="vc-tile-icon danger"><i class="bi bi-hourglass-split"></i></span>
+                    <div><div class="vc-tile-num" th:text="${totalVencimientos}">0</div><div class="vc-tile-label">Vencidos o por vencer</div></div>
+                </div>
+                <div class="vc-tile vc-kpi">
+                    <span class="vc-tile-icon"><i class="bi bi-eyedropper"></i></span>
+                    <div><div class="vc-tile-num" th:text="${totalPendientes}">0</div><div class="vc-tile-label">Refuerzos pendientes</div></div>
+                </div>
+            </div>
+
+            <!-- Gráficas -->
+            <div class="vc-grid-2 mb-3">
+                <section class="vc-card">
+                    <div class="vc-section-title">Citas por mes <span class="vc-sub fw-normal">Últimos 6 meses</span></div>
+                    <div class="vc-chart"><canvas id="graficaMeses" role="img" aria-label="Citas por mes según su estado"></canvas></div>
+                    <details class="vc-datos">
+                        <summary>Ver tabla</summary>
+                        <table class="table vc-table">
+                            <thead><tr><th>Mes</th><th>Atendidas</th><th>Programadas</th><th>Canceladas</th></tr></thead>
+                            <tbody>
+                            <tr th:each="mes, i : ${meses}">
+                                <td th:text="${mes}">Mes</td>
+                                <td th:text="${serieAtendidas[i.index]}">0</td>
+                                <td th:text="${serieProgramadas[i.index]}">0</td>
+                                <td th:text="${serieCanceladas[i.index]}">0</td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </details>
+                </section>
+
+                <section class="vc-card">
+                    <div class="vc-section-title">Citas por veterinario <span class="vc-sub fw-normal" th:text="${mesActual}">Mes</span></div>
+                    <div class="vc-chart" th:unless="${#lists.isEmpty(veterinarios)}"><canvas id="graficaVeterinarios" role="img" aria-label="Citas del mes por veterinario"></canvas></div>
+                    <div class="vc-empty py-5" th:if="${#lists.isEmpty(veterinarios)}"><i class="bi bi-bar-chart"></i>Sin citas este mes</div>
+                    <details class="vc-datos" th:unless="${#lists.isEmpty(veterinarios)}">
+                        <summary>Ver tabla</summary>
+                        <table class="table vc-table">
+                            <thead><tr><th>Veterinario</th><th>Citas</th></tr></thead>
+                            <tbody>
+                            <tr th:each="v, i : ${veterinarios}">
+                                <td th:text="${v}">Veterinario</td>
+                                <td th:text="${citasPorVeterinario[i.index]}">0</td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </details>
+                </section>
+            </div>
+
+            <!-- Para actuar hoy -->
+            <div class="vc-alert-grid">
+                <section class="vc-card">
+                    <div class="vc-section-title">Próximas citas</div>
+                    <div class="vc-list-item" th:each="c : ${proximas}">
+                        <div class="d-flex justify-content-between gap-2">
+                            <span class="fw-semibold" th:text="${c.mascota.nombre}">Mascota</span>
+                            <span class="vc-sub text-nowrap" th:text="${#temporals.format(c.fechaHora, 'dd/MM HH:mm')}">Fecha</span>
+                        </div>
+                        <div class="vc-sub" th:text="|${c.veterinario.nombre} · ${c.motivo}|">Detalle</div>
+                    </div>
+                    <div class="vc-empty py-4" th:if="${#lists.isEmpty(proximas)}"><i class="bi bi-calendar"></i>Sin citas esta semana</div>
+                </section>
+
+                <section class="vc-card">
+                    <div class="vc-section-title">Stock crítico <span class="vc-chip warn" th:text="${totalCriticos}">0</span></div>
+                    <div class="vc-list-item" th:each="p : ${criticos}">
+                        <div class="fw-semibold" th:text="${p.nombre}">Producto</div>
+                        <div class="vc-sub" th:text="|Quedan ${p.stock} · mínimo ${p.stockMinimo}|">Stock</div>
+                    </div>
+                    <div class="vc-empty py-4" th:if="${#lists.isEmpty(criticos)}"><i class="bi bi-check2-circle"></i>Sin alertas</div>
+                </section>
+
+                <section class="vc-card">
+                    <div class="vc-section-title">Refuerzos pendientes <span class="vc-chip" th:text="${totalPendientes}">0</span></div>
+                    <div class="vc-list-item" th:each="v : ${pendientes}">
+                        <div class="d-flex justify-content-between align-items-center gap-2">
+                            <span class="fw-semibold" th:text="|${v.mascota.nombre} · ${v.nombre}|">Vacuna</span>
+                            <span th:class="${v.refuerzoVencido} ? 'vc-chip danger' : 'vc-chip warn'" th:text="${v.refuerzoVencido} ? 'Vencido' : 'Próximo'">Estado</span>
+                        </div>
+                        <div class="vc-sub" th:text="|${v.mascota.propietario.nombre} · ${v.mascota.propietario.telefono}|">Contacto</div>
+                    </div>
+                    <div class="vc-empty py-4" th:if="${#lists.isEmpty(pendientes)}"><i class="bi bi-check2-circle"></i>Sin pendientes</div>
+                </section>
+            </div>
+        </div>
+    </main>
+</div>
+<script th:replace="~{fragments :: scripts}"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script th:inline="javascript">
+    const meses = /*[[${meses}]]*/ [];
+    const atendidas = /*[[${serieAtendidas}]]*/ [];
+    const programadas = /*[[${serieProgramadas}]]*/ [];
+    const canceladas = /*[[${serieCanceladas}]]*/ [];
+    const veterinarios = /*[[${veterinarios}]]*/ [];
+    const citasPorVeterinario = /*[[${citasPorVeterinario}]]*/ [];
+
+    // Paleta validada (azul, dorado, rosa) contra daltonismo; textos en gris, nunca del color de la serie
+    Chart.defaults.font.family = '"Plus Jakarta Sans", system-ui, sans-serif';
+    Chart.defaults.color = '#66768a';
+    const rejilla = '#eef2f6';
+    const leyenda = { position: 'top', align: 'start', labels: { usePointStyle: true, pointStyle: 'rectRounded', boxWidth: 10, boxHeight: 10 } };
+
+    function serie(label, data, color) {
+        // Borde superior blanco de 2 px: separa los segmentos apilados
+        return { label, data, backgroundColor: color, borderColor: '#ffffff', borderWidth: { top: 2 }, borderRadius: 4,
+                 maxBarThickness: 40, barPercentage: 0.6 };
+    }
+
+    new Chart(document.getElementById('graficaMeses'), {
+        type: 'bar',
+        data: {
+            labels: meses,
+            datasets: [
+                serie('Atendidas', atendidas, '#2f6fae'),
+                serie('Programadas', programadas, '#c9a227'),
+                serie('Canceladas', canceladas, '#b85c7a')
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: { legend: leyenda },
+            scales: {
+                x: { stacked: true, grid: { display: false }, border: { display: false } },
+                y: { stacked: true, beginAtZero: true, ticks: { precision: 0 }, grid: { color: rejilla }, border: { display: false } }
+            }
+        }
+    });
+
+    const lienzoVeterinarios = document.getElementById('graficaVeterinarios');
+    if (lienzoVeterinarios) {
+        new Chart(lienzoVeterinarios, {
+            type: 'bar',
+            data: {
+                labels: veterinarios,
+                datasets: [{ label: 'Citas', data: citasPorVeterinario, backgroundColor: '#2f6fae', borderRadius: 4,
+                             maxBarThickness: 28, barPercentage: 0.6 }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: rejilla }, border: { display: false } },
+                    y: { grid: { display: false }, border: { display: false } }
+                }
+            }
+        });
+    }
+</script>
+</body>
+</html>

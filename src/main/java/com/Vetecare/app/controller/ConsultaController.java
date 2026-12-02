@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import com.Vetecare.app.config.RazaApiClient;
 import com.Vetecare.app.model.Cita;
 import com.Vetecare.app.model.Consulta;
 import com.Vetecare.app.model.DetalleConsulta;
@@ -51,11 +52,13 @@ public class ConsultaController {
     private final MovimientoInventarioRepository movimientoRepository;
     private final VacunaRepository vacunaRepository;
     private final UsuarioRepository usuarioRepository;
+    private final RazaApiClient razaApiClient;
 
     public ConsultaController(ConsultaRepository consultaRepository, CitaRepository citaRepository,
             MascotaRepository mascotaRepository, DetalleConsultaRepository detalleRepository,
             ProductoRepository productoRepository, MovimientoInventarioRepository movimientoRepository,
-            VacunaRepository vacunaRepository, UsuarioRepository usuarioRepository) {
+            VacunaRepository vacunaRepository, UsuarioRepository usuarioRepository, RazaApiClient razaApiClient) {
+        this.razaApiClient = razaApiClient;
         this.consultaRepository = consultaRepository;
         this.citaRepository = citaRepository;
         this.mascotaRepository = mascotaRepository;
@@ -223,6 +226,8 @@ public class ConsultaController {
         model.addAttribute("consultas", consultaRepository.deMascota(mascotaId));
         model.addAttribute("vacunas", vacunas);
         model.addAttribute("reforzadas", Vacuna.idsReforzadas(vacunas));
+        // HU-12: información de la raza desde la API externa (null si no aplica)
+        model.addAttribute("raza", razaApiClient.buscar(mascota.getEspecie(), mascota.getRaza()));
         return "consultas/historial";
     }
 

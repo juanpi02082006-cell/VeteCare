@@ -36,10 +36,16 @@
                     </a>
                 </th:block>
 
-                <span sec:authorize="hasRole('ADMIN')" class="vc-tile disabled">
-                    <span class="vc-tile-icon"><i class="bi bi-bar-chart-line"></i></span>
-                    <div><span class="vc-chip off">Sprint 3</span><div class="vc-tile-label mt-2">Tablero SSD</div></div>
-                </span>
+                <th:block sec:authorize="hasRole('ADMIN')">
+                    <a class="vc-tile" th:href="@{/tablero}">
+                        <span class="vc-tile-icon"><i class="bi bi-bar-chart-line"></i></span>
+                        <div><div class="vc-tile-num"><i class="bi bi-arrow-right"></i></div><div class="vc-tile-label">Tablero SSD</div></div>
+                    </a>
+                    <a class="vc-tile" th:href="@{/reportes}">
+                        <span class="vc-tile-icon"><i class="bi bi-file-earmark-arrow-down"></i></span>
+                        <div><div class="vc-tile-num"><i class="bi bi-arrow-right"></i></div><div class="vc-tile-label">Reportes Excel y PDF</div></div>
+                    </a>
+                </th:block>
 
                 <!-- Veterinario -->
                 <th:block sec:authorize="hasRole('VETERINARIO')">
@@ -75,14 +81,18 @@
 
                 <!-- Propietario -->
                 <th:block sec:authorize="hasRole('PROPIETARIO')">
-                    <span class="vc-tile disabled">
+                    <a class="vc-tile" th:href="@{/mi-cuenta/mascotas}">
                         <span class="vc-tile-icon"><svg th:replace="~{fragments :: huella}"></svg></span>
-                        <div><span class="vc-chip off">Sprint 3</span><div class="vc-tile-label mt-2">Mis mascotas</div></div>
-                    </span>
-                    <span class="vc-tile disabled">
+                        <div><div class="vc-tile-num" th:text="${misMascotas ?: 0}">0</div><div class="vc-tile-label">Mis mascotas</div></div>
+                    </a>
+                    <a class="vc-tile" th:href="@{/mi-cuenta/citas}">
+                        <span class="vc-tile-icon"><i class="bi bi-calendar3"></i></span>
+                        <div><div class="vc-tile-num" th:text="${misProximasCitas ?: 0}">0</div><div class="vc-tile-label">Próximas citas</div></div>
+                    </a>
+                    <a class="vc-tile" th:href="@{/mi-cuenta/mascotas}">
                         <span class="vc-tile-icon"><i class="bi bi-qr-code"></i></span>
-                        <div><span class="vc-chip off">Sprint 3</span><div class="vc-tile-label mt-2">Carnet de vacunas</div></div>
-                    </span>
+                        <div><div class="vc-tile-num"><i class="bi bi-arrow-right"></i></div><div class="vc-tile-label">Carnet de vacunas</div></div>
+                    </a>
                 </th:block>
             </div>
         </div>

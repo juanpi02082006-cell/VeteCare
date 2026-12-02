@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Razas')}"></head>
+<body>
+<div class="vc-app">
+    <aside th:replace="~{fragments :: menu('razas')}"></aside>
+    <main class="vc-main">
+        <header th:replace="~{fragments :: topbar}"></header>
+        <div class="vc-content">
+            <div class="vc-page-head">
+                <div>
+                    <h1>Razas</h1>
+                    <span class="vc-sub">TheDogAPI · TheCatAPI</span>
+                </div>
+            </div>
+
+            <div class="vc-card vc-form mb-3">
+                <form class="vc-card-body d-flex flex-wrap gap-2 align-items-center" th:action="@{/razas}" method="get">
+                    <div class="btn-group" role="group" aria-label="Especie">
+                        <input type="radio" class="btn-check" name="especie" id="especie-perro" value="PERRO" th:checked="${especie.name() == 'PERRO'}">
+                        <label class="btn btn-outline-primary" for="especie-perro">Perro</label>
+                        <input type="radio" class="btn-check" name="especie" id="especie-gato" value="GATO" th:checked="${especie.name() == 'GATO'}">
+                        <label class="btn btn-outline-primary" for="especie-gato">Gato</label>
+                    </div>
+                    <input class="form-control flex-grow-1 w-auto" type="search" name="raza" th:value="${raza}" placeholder="Ej.: Beagle, Pastor Alemán, Siamés" aria-label="Raza" required>
+                    <button class="btn btn-primary" type="submit"><i class="bi bi-search me-1"></i>Buscar</button>
+                </form>
+            </div>
+
+            <!-- Tarjeta de raza: también se usa en el historial de la mascota (HU-12) -->
+            <section class="vc-card vc-form" th:fragment="tarjeta(resultado)" th:if="${resultado != null}">
+                <div class="vc-section-title">Raza
+                    <span class="vc-sub fw-normal" th:if="${resultado.encontrada()}" th:text="${resultado.info().fuente()}">Fuente</span>
+                </div>
+                <div class="vc-empty py-4" th:if="${!resultado.disponible()}">
+                    <i class="bi bi-cloud-slash"></i>Información de raza no disponible
+                </div>
+                <div class="vc-empty py-4" th:if="${resultado.disponible() and !resultado.encontrada()}">
+                    <i class="bi bi-search"></i><span th:text="|No se encontró «${resultado.razaBuscada()}»|">No encontrada</span>
+                </div>
+                <th:block th:if="${resultado.encontrada()}">
+                    <img class="vc-raza-img" th:if="${resultado.info().imagenUrl() != null}" th:src="${resultado.info().imagenUrl()}"
+                         th:alt="${resultado.info().nombre()}" loading="lazy">
+                    <div class="vc-list-item">
+                        <div class="fw-bold fs-5" th:text="${resultado.info().nombre()}">Raza</div>
+                        <div class="vc-sub" th:if="${resultado.info().origen() != null}" th:text="${resultado.info().origen()}">Origen</div>
+                    </div>
+                    <div class="vc-list-item" th:if="${resultado.info().temperamento() != null}">
+                        <div class="vc-label">Temperamento</div>
+                        <div th:text="${resultado.info().temperamento()}">Temperamento</div>
+                    </div>
+                    <div class="vc-list-item d-flex flex-wrap gap-4">
+                        <div th:if="${resultado.info().esperanzaVida() != null}">
+                            <div class="vc-label">Esperanza de vida</div>
+                            <div class="fw-semibold" th:text="${resultado.info().esperanzaVida()}">Años</div>
+                        </div>
+                        <div th:if="${resultado.info().peso() != null}">
+                            <div class="vc-label">Peso adulto</div>
+                            <div class="fw-semibold" th:text="${resultado.info().peso()}">Kg</div>
+                        </div>
+                    </div>
+                </th:block>
+            </section>
+        </div>
+    </main>
+</div>
+<script th:replace="~{fragments :: scripts}"></script>
+</body>
+</html>

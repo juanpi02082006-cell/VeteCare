@@ -29,6 +29,7 @@
                     <div class="vc-empty py-4" th:if="${#lists.isEmpty(consultas)}"><i class="bi bi-clipboard2"></i>Sin consultas</div>
                 </div>
 
+                <div class="d-flex flex-column gap-3">
                 <div class="vc-card">
                     <div class="vc-section-title">Vacunas <span class="vc-sub" th:text="${#lists.size(vacunas)}">0</span></div>
                     <div class="vc-list-item" th:each="v : ${vacunas}">
@@ -39,6 +40,12 @@
                         <div class="vc-sub" th:text="|Aplicada ${#temporals.format(v.fechaAplicacion, 'dd/MM/yyyy')} · refuerzo ${#temporals.format(v.fechaRefuerzo, 'dd/MM/yyyy')}|">Fechas</div>
                     </div>
                     <div class="vc-empty py-4" th:if="${#lists.isEmpty(vacunas)}"><i class="bi bi-eyedropper"></i>Sin vacunas</div>
+                </div>
+
+                <!-- HU-12: raza desde TheDogAPI / TheCatAPI (solo perros y gatos con raza registrada) -->
+                <th:block th:if="${raza != null}">
+                    <section th:replace="~{razas :: tarjeta(${raza})}"></section>
+                </th:block>
                 </div>
             </div>
         </div>

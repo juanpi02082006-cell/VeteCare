@@ -1,6 +1,7 @@
 package com.Vetecare.app.repository;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -27,6 +28,8 @@ public interface MascotaRepository extends JpaRepository<Mascota, Long> {
     List<Mascota> buscar(@Param("texto") String texto);
 
     boolean existsByPropietarioId(Long propietarioId);
+
+    Optional<Mascota> findByCodigoPublico(String codigoPublico);
 
     /** Filas [propietarioId, cantidad de mascotas]. */
     @Query("select m.propietario.id, count(m) from Mascota m group by m.propietario.id")

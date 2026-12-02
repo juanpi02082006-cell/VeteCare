@@ -42,10 +42,13 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 // "/" es pública: sin sesión muestra la landing, con sesión el panel
                 .requestMatchers("/", "/login", "/css/**", "/js/**", "/img/**", "/error").permitAll()
-                .requestMatchers("/usuarios/**", "/h2-console/**").hasRole("ADMIN")
+                // Ficha pública del QR del carnet: datos limitados, sin sesión
+                .requestMatchers("/ficha/**").permitAll()
+                .requestMatchers("/usuarios/**", "/h2-console/**", "/tablero/**", "/reportes/**").hasRole("ADMIN")
                 .requestMatchers("/propietarios/**", "/mascotas/**", "/citas/**").hasAnyRole("ADMIN", "RECEPCIONISTA")
-                .requestMatchers("/agenda/**", "/consultas/**", "/vacunas/**").hasRole("VETERINARIO")
+                .requestMatchers("/agenda/**", "/consultas/**", "/vacunas/**", "/razas/**").hasRole("VETERINARIO")
                 .requestMatchers("/inventario/**").hasRole("AUXILIAR")
+                .requestMatchers("/mi-cuenta/**").hasRole("PROPIETARIO")
                 .anyRequest().authenticated())
             .formLogin(form -> form
                 .loginPage("/login")

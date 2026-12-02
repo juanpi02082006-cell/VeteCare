@@ -30,7 +30,10 @@ import com.Vetecare.app.repository.PropietarioRepository;
 import com.Vetecare.app.repository.UsuarioRepository;
 
 /** Pruebas de los criterios de aceptación del Sprint 1 (HU-01, HU-02 y HU-03). */
-@SpringBootTest(properties = "spring.datasource.url=jdbc:h2:mem:vetcaretest;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1")
+@SpringBootTest(properties = {
+        "spring.datasource.url=jdbc:h2:mem:vetcaretest;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1",
+        "vetcare.razas.dog-url=http://localhost:9/v1",
+        "vetcare.razas.cat-url=http://localhost:9/v1" })
 @AutoConfigureMockMvc
 class VetecareApplicationTests {
 

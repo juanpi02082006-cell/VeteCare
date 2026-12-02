@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Mis mascotas')}"></head>
+<body>
+<div class="vc-app">
+    <aside th:replace="~{fragments :: menu('mis-mascotas')}"></aside>
+    <main class="vc-main">
+        <header th:replace="~{fragments :: topbar}"></header>
+        <div class="vc-content">
+            <div class="vc-page-head">
+                <div>
+                    <h1>Mis mascotas</h1>
+                </div>
+                <a class="btn btn-light" th:href="@{/mi-cuenta/citas}"><i class="bi bi-calendar3 me-1"></i>Mis citas</a>
+            </div>
+
+            <div class="vc-pet-grid" th:unless="${#lists.isEmpty(mascotas)}">
+                <section class="vc-card" th:each="m : ${mascotas}">
+                    <div class="vc-pet-head">
+                        <span class="vc-tile-icon"><svg th:replace="~{fragments :: huella}"></svg></span>
+                        <div>
+                            <h2 class="vc-pet-name" th:text="${m.nombre}">Mascota</h2>
+                            <div class="vc-sub" th:text="|${m.especie.etiqueta} · ${m.raza ?: 'Sin raza'}${m.edad != null ? ' · ' + m.edad : ''}|">Ficha</div>
+                        </div>
+                    </div>
+                    <div class="vc-list-item" th:each="v : ${vacunas.get(m.id)}">
+                        <div class="d-flex justify-content-between align-items-center gap-2">
+                            <span class="fw-semibold" th:text="${v.nombre}">Vacuna</span>
+                            <span th:replace="~{vacunas/lista :: estado(${v}, ${reforzadas})}"></span>
+                        </div>
+                        <div class="vc-sub" th:text="|Refuerzo ${#temporals.format(v.fechaRefuerzo, 'dd/MM/yyyy')}|">Refuerzo</div>
+                    </div>
+                    <div class="vc-empty py-4" th:if="${#lists.isEmpty(vacunas.get(m.id))}"><i class="bi bi-eyedropper"></i>Sin vacunas</div>
+                    <div class="vc-card-body border-top py-3">
+                        <a class="btn btn-primary w-100" th:href="@{/mi-cuenta/mascotas/{id}/carnet.pdf(id=${m.id})}">
+                            <i class="bi bi-qr-code me-1"></i>Carnet PDF</a>
+                    </div>
+                </section>
+            </div>
+            <div class="vc-card vc-empty" th:if="${#lists.isEmpty(mascotas)}"><i class="bi bi-heart"></i>No tienes mascotas registradas</div>
+        </div>
+    </main>
+</div>
+<script th:replace="~{fragments :: scripts}"></script>
+</body>
+</html>

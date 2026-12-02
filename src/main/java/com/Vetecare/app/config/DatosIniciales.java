@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.time.YearMonth;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -84,6 +85,48 @@ public class DatosIniciales implements CommandLineRunner {
         }
         if (productoRepository.count() == 0 && citaRepository.count() == 0) {
             cargarSprint2();
+        }
+        if (!citaRepository.existsByFechaHoraBefore(LocalDate.now().minusDays(45).atStartOfDay())) {
+            cargarSprint3();
+        }
+    }
+
+    // ---------------------------------------------------------------- Sprint 3
+
+    /** Historial de citas de los últimos meses para que el tablero SSD muestre tendencias. */
+    private void cargarSprint3() {
+        Usuario valentina = usuarioRepository.findByCorreo("veterinario@vetcare.com").orElse(null);
+        Usuario mateo = usuarioRepository.findByCorreo("veterinario2@vetcare.com").orElse(null);
+        Usuario recepcion = usuarioRepository.findByCorreo("recepcion@vetcare.com").orElse(null);
+        List<Mascota> mascotas = mascotaRepository.findAllByOrderByNombreAsc();
+        if (valentina == null || mateo == null || mascotas.isEmpty()) {
+            return;
+        }
+        String[][] casos = {
+                { "Control de rutina", "Paciente sano", "Continuar dieta y ejercicio" },
+                { "Vacunación", "Apto para vacunación", "Aplicación de refuerzo" },
+                { "Diarrea", "Gastroenteritis leve", "Dieta blanda e hidratación por 3 días" },
+                { "Picazón", "Dermatitis alérgica", "Antihistamínico por 7 días" },
+                { "Revisión dental", "Sarro moderado", "Limpieza dental programada" },
+                { "Pérdida de apetito", "Estrés por cambio de rutina", "Observación y control en 15 días" } };
+        int[] citasPorMes = { 3, 4, 5, 4 }; // hace 5, 4, 3 y 2 meses
+        YearMonth mesActual = YearMonth.now();
+        int n = 0;
+        for (int m = 0; m < citasPorMes.length; m++) {
+            YearMonth mes = mesActual.minusMonths(5 - m);
+            for (int i = 0; i < citasPorMes[m]; i++, n++) {
+                Mascota mascota = mascotas.get(n % mascotas.size());
+                Usuario veterinario = n % 2 == 0 ? valentina : mateo;
+                LocalDate dia = mes.atDay(Math.min(3 + i * 6, mes.lengthOfMonth()));
+                String[] caso = casos[n % casos.length];
+                if (n % 6 == 5) {
+                    cita(mascota, veterinario, recepcion, dia.atTime(10, 0), caso[0], EstadoCita.CANCELADA);
+                } else {
+                    double peso = mascota.getPeso() == null ? 5.0 : mascota.getPeso();
+                    atendida(mascota, veterinario, recepcion, dia, 8 + (i % 4) * 2, 30, caso[0], caso[1], caso[2],
+                            peso, null, 0);
+                }
+            }
         }
     }
 

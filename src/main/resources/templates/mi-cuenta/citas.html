@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Mis citas')}"></head>
+<body>
+<div class="vc-app">
+    <aside th:replace="~{fragments :: menu('mis-citas')}"></aside>
+    <main class="vc-main">
+        <header th:replace="~{fragments :: topbar}"></header>
+        <div class="vc-content">
+            <div class="vc-page-head">
+                <div>
+                    <h1>Mis citas</h1>
+                </div>
+            </div>
+
+            <section class="vc-card mb-3">
+                <div class="vc-section-title">Próximas <span class="vc-chip" th:text="${#lists.size(proximas)}">0</span></div>
+                <div class="vc-agenda-item" th:each="c : ${proximas}">
+                    <div class="vc-agenda-hora">
+                        <strong th:text="${#temporals.format(c.fechaHora, 'HH:mm')}">09:00</strong>
+                        <span th:text="${#temporals.format(c.fechaHora, 'dd/MM')}">01/12</span>
+                    </div>
+                    <div class="vc-agenda-info">
+                        <div class="fw-semibold" th:text="${c.mascota.nombre}">Mascota</div>
+                        <div class="vc-sub" th:text="|${c.motivo} · ${c.veterinario.nombre}|">Detalle</div>
+                    </div>
+                    <span class="vc-sub vc-cap" th:text="${#temporals.format(c.fechaHora, 'EEEE d ''de'' MMMM')}">Día</span>
+                </div>
+                <div class="vc-empty py-4" th:if="${#lists.isEmpty(proximas)}"><i class="bi bi-calendar"></i>Sin citas programadas</div>
+            </section>
+
+            <section class="vc-card">
+                <div class="vc-section-title">Historial</div>
+                <div class="table-responsive" th:unless="${#lists.isEmpty(historial)}">
+                    <table class="table vc-table">
+                        <thead><tr><th>Fecha</th><th>Mascota</th><th>Motivo</th><th>Veterinario</th><th>Estado</th></tr></thead>
+                        <tbody>
+                        <tr th:each="c : ${historial}">
+                            <td class="text-nowrap" th:text="${#temporals.format(c.fechaHora, 'dd/MM/yyyy')}">Fecha</td>
+                            <td class="fw-semibold" th:text="${c.mascota.nombre}">Mascota</td>
+                            <td th:text="${c.motivo}">Motivo</td>
+                            <td th:text="${c.veterinario.nombre}">Veterinario</td>
+                            <td><span class="vc-chip" th:classappend="${c.estado.name() == 'ATENDIDA'} ? 'ok' : (${c.estado.name() == 'CANCELADA'} ? 'off' : '')"
+                                      th:text="${c.estado.etiqueta}">Estado</span></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="vc-empty py-4" th:if="${#lists.isEmpty(historial)}"><i class="bi bi-clock-history"></i>Sin historial</div>
+            </section>
+        </div>
+    </main>
+</div>
+<script th:replace="~{fragments :: scripts}"></script>
+</body>
+</html>

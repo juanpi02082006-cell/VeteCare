@@ -42,8 +42,8 @@
             <th:block sec:authorize="hasRole('ADMIN')">
                 <div class="vc-nav-label">Administración</div>
                 <a class="vc-nav-link" th:classappend="${activo == 'usuarios'} ? 'active'" th:href="@{/usuarios}"><i class="bi bi-person-gear"></i>Usuarios</a>
-                <span class="vc-nav-link disabled"><i class="bi bi-bar-chart-line"></i>Tablero SSD<span class="vc-soon">S3</span></span>
-                <span class="vc-nav-link disabled"><i class="bi bi-file-earmark-arrow-down"></i>Reportes<span class="vc-soon">S3</span></span>
+                <a class="vc-nav-link" th:classappend="${activo == 'tablero'} ? 'active'" th:href="@{/tablero}"><i class="bi bi-bar-chart-line"></i>Tablero SSD</a>
+                <a class="vc-nav-link" th:classappend="${activo == 'reportes'} ? 'active'" th:href="@{/reportes}"><i class="bi bi-file-earmark-arrow-down"></i>Reportes</a>
             </th:block>
 
             <th:block sec:authorize="hasAnyRole('ADMIN','RECEPCIONISTA')">
@@ -58,7 +58,7 @@
                 <a class="vc-nav-link" th:classappend="${activo == 'agenda'} ? 'active'" th:href="@{/agenda}"><i class="bi bi-calendar3"></i>Mi agenda</a>
                 <a class="vc-nav-link" th:classappend="${activo == 'consultas'} ? 'active'" th:href="@{/consultas}"><i class="bi bi-clipboard2-pulse"></i>Consultas</a>
                 <a class="vc-nav-link" th:classappend="${activo == 'vacunas'} ? 'active'" th:href="@{/vacunas}"><i class="bi bi-eyedropper"></i>Vacunas</a>
-                <span class="vc-nav-link disabled"><i class="bi bi-search"></i>Razas<span class="vc-soon">S3</span></span>
+                <a class="vc-nav-link" th:classappend="${activo == 'razas'} ? 'active'" th:href="@{/razas}"><i class="bi bi-search"></i>Razas</a>
             </th:block>
 
             <th:block sec:authorize="hasRole('AUXILIAR')">
@@ -71,9 +71,8 @@
 
             <th:block sec:authorize="hasRole('PROPIETARIO')">
                 <div class="vc-nav-label">Mi cuenta</div>
-                <span class="vc-nav-link disabled"><svg th:replace="~{fragments :: huella}"></svg>Mis mascotas<span class="vc-soon">S3</span></span>
-                <span class="vc-nav-link disabled"><i class="bi bi-calendar3"></i>Mis citas<span class="vc-soon">S3</span></span>
-                <span class="vc-nav-link disabled"><i class="bi bi-qr-code"></i>Carnet de vacunas<span class="vc-soon">S3</span></span>
+                <a class="vc-nav-link" th:classappend="${activo == 'mis-mascotas'} ? 'active'" th:href="@{/mi-cuenta/mascotas}"><svg th:replace="~{fragments :: huella}"></svg>Mis mascotas</a>
+                <a class="vc-nav-link" th:classappend="${activo == 'mis-citas'} ? 'active'" th:href="@{/mi-cuenta/citas}"><i class="bi bi-calendar3"></i>Mis citas</a>
             </th:block>
         </nav>
 

@@ -6,7 +6,7 @@
 
 Java 21 · Spring Boot 4.1 · Spring Data JPA (Hibernate) · Spring Security (BCrypt) · Thymeleaf + `thymeleaf-extras-springsecurity6`
 · Bootstrap 5.3 y Bootstrap Icons (CDN) · H2 en desarrollo y MySQL en la nube · JUnit 5 + MockMvc + Spring Security Test.
-Sprint 3: Chart.js, `RestClient` (TheDogAPI y TheCatAPI), Apache POI, OpenPDF, ZXing, Docker y Render.
+Sprint 3: Chart.js 4, `RestClient` (TheDogAPI y TheCatAPI), Apache POI 5.5, OpenPDF 2.2, ZXing 3.5, `Dockerfile` y Clever Cloud.
 
 ## 2. Arquitectura MVC sin capa service
 
@@ -61,10 +61,11 @@ Relaciones: Propietarios 1:N Mascotas · Mascotas 1:N Citas y Vacunas · Usuario
 | `/propietarios/**`, `/mascotas/**` | ✓ | ✓ | | | |
 | `/h2-console/**` (solo desarrollo) | ✓ | | | | |
 | `/citas/**` (S2) | ✓ | ✓ | | | |
-| `/consultas/**`, `/vacunas/**`, `/agenda` (S2) | | | ✓ | | |
+| `/consultas/**`, `/vacunas/**`, `/agenda` (S2), `/razas` (S3) | | | ✓ | | |
 | `/inventario/**` (S2) | | | | ✓ | |
 | `/tablero`, `/reportes/**` (S3) | ✓ | | | | |
 | `/mi-cuenta/**` (S3) | | | | | ✓ |
+| `/ficha/{codigo}` (S3, QR del carnet) | público | público | público | público | público |
 
 Ver [ADR-003](../docs/adr/ADR-003-login-por-correo-y-roles.md).
 
@@ -87,3 +88,5 @@ Ver [ADR-002](../docs/adr/ADR-002-h2-local-mysql-nube.md).
 | [ADR-001](../docs/adr/ADR-001-sin-capa-service.md) | Controladores directo a repositorios, sin capa service |
 | [ADR-002](../docs/adr/ADR-002-h2-local-mysql-nube.md) | H2 en desarrollo; MySQL por variables de entorno |
 | [ADR-003](../docs/adr/ADR-003-login-por-correo-y-roles.md) | Login por correo, BCrypt y un rol por cuenta |
+| [ADR-004](../docs/adr/ADR-004-despliegue-clever-cloud.md) | Despliegue en Clever Cloud en lugar de Render; `Dockerfile` disponible |
+| [ADR-005](../docs/adr/ADR-005-paquete-util.md) | Paquete `util` solo para formato: Excel, PDF y QR |

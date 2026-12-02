@@ -1,0 +1,11 @@
+target/
+data/
+.git/
+.mvn/wrapper/maven-wrapper.jar
+.settings/
+.classpath
+.project
+.clever.json
+*.md
+docs/
+specs/

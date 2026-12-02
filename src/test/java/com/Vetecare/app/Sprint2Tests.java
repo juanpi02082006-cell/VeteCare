@@ -44,7 +44,10 @@ import com.Vetecare.app.repository.UsuarioRepository;
 import com.Vetecare.app.repository.VacunaRepository;
 
 /** Pruebas de los criterios de aceptación del Sprint 2 (HU-04 a HU-08). */
-@SpringBootTest(properties = "spring.datasource.url=jdbc:h2:mem:vetcaretest;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1")
+@SpringBootTest(properties = {
+        "spring.datasource.url=jdbc:h2:mem:vetcaretest;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1",
+        "vetcare.razas.dog-url=http://localhost:9/v1",
+        "vetcare.razas.cat-url=http://localhost:9/v1" })
 @AutoConfigureMockMvc
 class Sprint2Tests {
 

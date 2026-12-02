@@ -56,6 +56,20 @@ public interface CitaRepository extends JpaRepository<Cita, Long> {
 
     long countByFechaHoraBetweenAndEstado(LocalDateTime desde, LocalDateTime hasta, EstadoCita estado);
 
+    /** Tablero SSD: citas desde una fecha, con veterinario cargado, para agrupar por mes, estado y veterinario. */
+    @Query("select c from Cita c join fetch c.veterinario where c.fechaHora >= :desde order by c.fechaHora")
+    List<Cita> desde(@Param("desde") LocalDateTime desde);
+
+    /** HU-11: citas de las mascotas de un propietario, de la más reciente a la más antigua. */
+    @Query("""
+            select c from Cita c join fetch c.mascota m join fetch c.veterinario
+            where m.propietario.id = :propietarioId
+            order by c.fechaHora desc
+            """)
+    List<Cita> dePropietario(@Param("propietarioId") Long propietarioId);
+
+    boolean existsByFechaHoraBefore(LocalDateTime fecha);
+
     long countByVeterinarioIdAndFechaHoraBetweenAndEstado(Long veterinarioId, LocalDateTime desde,
             LocalDateTime hasta, EstadoCita estado);
 }

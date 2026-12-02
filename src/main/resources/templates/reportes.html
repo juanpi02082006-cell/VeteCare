@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Reportes')}"></head>
+<body>
+<div class="vc-app">
+    <aside th:replace="~{fragments :: menu('reportes')}"></aside>
+    <main class="vc-main">
+        <header th:replace="~{fragments :: topbar}"></header>
+        <div class="vc-content">
+            <div class="vc-page-head">
+                <div>
+                    <h1>Reportes</h1>
+                    <span class="vc-sub">Excel o PDF</span>
+                </div>
+            </div>
+
+            <div class="vc-report-grid">
+                <section class="vc-card vc-report">
+                    <span class="vc-tile-icon"><i class="bi bi-box-seam"></i></span>
+                    <div>
+                        <h2>Inventario</h2>
+                        <p class="vc-sub">Productos, stock y vencimientos</p>
+                    </div>
+                    <div class="vc-report-actions">
+                        <a class="btn btn-light" th:href="@{/reportes/inventario.xlsx}"><i class="bi bi-file-earmark-spreadsheet me-1"></i>Excel</a>
+                        <a class="btn btn-light" th:href="@{/reportes/inventario.pdf}"><i class="bi bi-file-earmark-pdf me-1"></i>PDF</a>
+                    </div>
+                </section>
+
+                <section class="vc-card vc-report">
+                    <span class="vc-tile-icon"><i class="bi bi-calendar3"></i></span>
+                    <div>
+                        <h2>Citas</h2>
+                        <p class="vc-sub">Citas de un periodo</p>
+                    </div>
+                    <form class="vc-report-actions flex-wrap" method="get">
+                        <div class="d-flex gap-2 w-100">
+                            <input class="form-control form-control-sm" type="date" name="desde" th:value="${desde}" aria-label="Desde">
+                            <input class="form-control form-control-sm" type="date" name="hasta" th:value="${hasta}" aria-label="Hasta">
+                        </div>
+                        <button class="btn btn-light" type="submit" th:formaction="@{/reportes/citas.xlsx}"><i class="bi bi-file-earmark-spreadsheet me-1"></i>Excel</button>
+                        <button class="btn btn-light" type="submit" th:formaction="@{/reportes/citas.pdf}"><i class="bi bi-file-earmark-pdf me-1"></i>PDF</button>
+                    </form>
+                </section>
+
+                <section class="vc-card vc-report">
+                    <span class="vc-tile-icon warn"><i class="bi bi-bell"></i></span>
+                    <div>
+                        <h2>Alertas</h2>
+                        <p class="vc-sub">Stock crítico, vencimientos y refuerzos</p>
+                    </div>
+                    <div class="vc-report-actions">
+                        <a class="btn btn-light" th:href="@{/reportes/alertas.xlsx}"><i class="bi bi-file-earmark-spreadsheet me-1"></i>Excel</a>
+                        <a class="btn btn-light" th:href="@{/reportes/alertas.pdf}"><i class="bi bi-file-earmark-pdf me-1"></i>PDF</a>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+</div>
+<script th:replace="~{fragments :: scripts}"></script>
+</body>
+</html>
