@@ -37,13 +37,25 @@ class RazaApiClientTests {
         assertThat(RazaApiClient.traducir("Beagle")).isEqualTo("Beagle");
     }
 
-    // AC-028 / REQ-VET-035
+    // AC-028 / REQ-VET-035: con clave, pero la API no responde
     @Test
     void siLaApiNoRespondeLaConsultaQuedaComoNoDisponible() {
-        RazaApiClient cliente = new RazaApiClient("http://localhost:9/v1", "http://localhost:9/v1", "", "");
+        RazaApiClient cliente = new RazaApiClient("http://localhost:9/v1", "http://localhost:9/v1", "clave", "clave");
+        long inicio = System.currentTimeMillis();
         ConsultaRaza consulta = cliente.buscar(Especie.PERRO, "Beagle");
         assertThat(consulta.disponible()).isFalse();
         assertThat(consulta.encontrada()).isFalse();
+        assertThat(System.currentTimeMillis() - inicio).isLessThan(11_000);
+    }
+
+    // Sin clave no se llama a la API: responde al instante como no disponible
+    @Test
+    void sinClaveNoSeConsultaLaApi() {
+        RazaApiClient cliente = new RazaApiClient("http://localhost:9/v1", "http://localhost:9/v1", "", "");
+        long inicio = System.currentTimeMillis();
+        ConsultaRaza consulta = cliente.buscar(Especie.GATO, "Siamés");
+        assertThat(consulta.disponible()).isFalse();
+        assertThat(System.currentTimeMillis() - inicio).isLessThan(500);
     }
 
     @Test

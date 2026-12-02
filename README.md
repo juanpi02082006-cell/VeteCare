@@ -65,7 +65,7 @@ DB_PASSWORD=...
 
 ## Pruebas
 
-`mvnw test`: 48 pruebas de los criterios de aceptación de los tres sprints. Las de la API de razas no usan internet.
+`mvnw test`: 49 pruebas de los criterios de aceptación de los tres sprints. Las de la API de razas no usan internet.
 
 ## Datos de demostración
 

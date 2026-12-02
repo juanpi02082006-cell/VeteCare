@@ -151,6 +151,9 @@ Evidencias en `src/test/java/com/Vetecare/app/Sprint3Tests.java` y `config/RazaA
   nunca los datos del propietario ni la historia clínica.
 - La API de razas responde en inglés. Las razas escritas en español se traducen con una lista (por ejemplo, "Pastor Alemán").
   Las respuestas correctas se guardan en memoria; las fallas no, para reintentar en la siguiente visita.
+- Ambas APIs exigen clave gratuita (`DOG_API_KEY`, `CAT_API_KEY`). Sin clave no se llama a la API y la ficha muestra
+  "Información de raza no disponible" al instante. Se usa el cliente HTTP de Java, cuyo límite de 5 segundos cubre la
+  petición completa: con `HttpURLConnection`, en Clever Cloud una petición se quedó colgada varios minutos ("Broken pipe").
 - Paleta de las gráficas validada para daltonismo: azul (atendidas), dorado (programadas) y rosa (canceladas).
   Cada gráfica tiene su tabla de datos ("Ver tabla").
 
@@ -159,4 +162,4 @@ Evidencias en `src/test/java/com/Vetecare/app/Sprint3Tests.java` y `config/RazaA
 # Estado final
 
 Las 12 historias de usuario están implementadas y los 28 criterios de aceptación tienen prueba automática o manual.
-`mvnw test` ejecuta 48 pruebas.
+`mvnw test` ejecuta 49 pruebas.

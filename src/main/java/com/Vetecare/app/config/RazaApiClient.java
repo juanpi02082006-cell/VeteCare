@@ -1,5 +1,6 @@
 package com.Vetecare.app.config;
 
+import java.net.http.HttpClient;
 import java.text.Normalizer;
 import java.time.Duration;
 import java.util.List;
@@ -10,7 +11,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.ParameterizedTypeReference;
-import org.springframework.http.client.SimpleClientHttpRequestFactory;
+import org.springframework.http.client.JdkClientHttpRequestFactory;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 
@@ -67,20 +68,29 @@ public class RazaApiClient {
 
     private final RestClient perros;
     private final RestClient gatos;
+    private final boolean conClavePerros;
+    private final boolean conClaveGatos;
     private final Map<String, ConsultaRaza> cache = new ConcurrentHashMap<>();
 
     public RazaApiClient(@Value("${vetcare.razas.dog-url:https://api.thedogapi.com/v1}") String urlPerros,
             @Value("${vetcare.razas.cat-url:https://api.thecatapi.com/v1}") String urlGatos,
             @Value("${DOG_API_KEY:}") String clavePerros,
             @Value("${CAT_API_KEY:}") String claveGatos) {
-        SimpleClientHttpRequestFactory fabrica = new SimpleClientHttpRequestFactory();
-        fabrica.setConnectTimeout(TIEMPO_MAXIMO);
+        // Cliente HTTP de Java: el tiempo máximo cubre la petición completa (conexión, envío y respuesta)
+        HttpClient http = HttpClient.newBuilder().connectTimeout(TIEMPO_MAXIMO).build();
+        JdkClientHttpRequestFactory fabrica = new JdkClientHttpRequestFactory(http);
         fabrica.setReadTimeout(TIEMPO_MAXIMO);
         this.perros = cliente(urlPerros, clavePerros, fabrica);
         this.gatos = cliente(urlGatos, claveGatos, fabrica);
+        this.conClavePerros = !clavePerros.isBlank();
+        this.conClaveGatos = !claveGatos.isBlank();
+        if (!conClavePerros || !conClaveGatos) {
+            log.info("API de razas sin clave (DOG_API_KEY: {}, CAT_API_KEY: {}): esas consultas se omiten",
+                    conClavePerros ? "sí" : "no", conClaveGatos ? "sí" : "no");
+        }
     }
 
-    private static RestClient cliente(String url, String clave, SimpleClientHttpRequestFactory fabrica) {
+    private static RestClient cliente(String url, String clave, JdkClientHttpRequestFactory fabrica) {
         return RestClient.builder()
                 .baseUrl(url)
                 .requestFactory(fabrica)
@@ -99,6 +109,10 @@ public class RazaApiClient {
         if (raza == null || raza.isBlank() || (especie != Especie.PERRO && especie != Especie.GATO)
                 || normalizar(raza).startsWith("mestiz") || normalizar(raza).startsWith("criollo")) {
             return null;
+        }
+        // TheDogAPI y TheCatAPI exigen clave: sin ella responden 403, así que ni se intenta la llamada
+        if (especie == Especie.PERRO ? !conClavePerros : !conClaveGatos) {
+            return new ConsultaRaza(raza, null, false);
         }
         String clave = especie + "|" + normalizar(raza);
         ConsultaRaza guardada = cache.get(clave);
